@@ -40,6 +40,7 @@ a {
 }
 
 .site-header {
+  position: relative;
   height: 88px;
   border-bottom: 1px solid var(--line);
 }
@@ -99,6 +100,62 @@ a {
 
 .header-cta span {
   margin-left: 8px;
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 17px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.menu-icon {
+  position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  position: absolute;
+  left: 0;
+  content: "";
+}
+
+.menu-icon::before {
+  top: -6px;
+}
+
+.menu-icon::after {
+  top: 6px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
 }
 
 .hero {
@@ -658,6 +715,29 @@ h2 {
   margin: 0;
 }
 
+.back-to-top {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.back-to-top:hover {
+  color: var(--orange);
+}
+
+.back-to-top span {
+  margin-left: 4px;
+}
+
+.menu-toggle:focus-visible,
+.back-to-top:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
 @media (max-width: 800px) {
   .site-header,
   .site-footer,
@@ -738,6 +818,32 @@ h2 {
 
   .main-nav {
     display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .main-nav.is-open {
+    position: absolute;
+    z-index: 5;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    background: var(--paper);
+    box-shadow: 0 12px 24px rgba(32, 33, 31, 0.08);
+  }
+
+  .main-nav.is-open a {
+    padding: 13px 0;
   }
 
   .hero {

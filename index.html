@@ -15,6 +15,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -22,11 +23,20 @@
         <span class="brand-mark" aria-hidden="true">l</span>
         luma<span class="brand-light">studio</span>
       </a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="#services">What we do</a>
         <a href="#work">Our work</a>
         <a href="#about">About us</a>
       </nav>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
       <a class="header-cta" href="mailto:hello@lumastudio.example">
         Let’s talk <span aria-hidden="true">↗</span>
       </a>
@@ -145,6 +155,7 @@
         luma<span class="brand-light">studio</span>
       </a>
       <p>Independent by nature. Better together.</p>
+      <button class="back-to-top" type="button">Back to top <span aria-hidden="true">↑</span></button>
       <span>© 2025 Luma Studio</span>
     </footer>
   </body>
